@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(45deg, #ff6b9d, #ff9ff3, #feca57, #ff6b9d);
+    background-size: 400% 400%;
+    animation: bg 12s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+@keyframes bg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    font-size: 22px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-100px); opacity: 0; }
+}
+
+.container {
+    text-align: center;
+    z-index: 10;
+}
+
+h1 {
+    color: white;
+    font-size: 2.8em;
+    text-shadow: 0 0 25px hotpink;
+    margin-bottom: 1.5em;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.buttons {
+    display: flex;
+    gap: 2em;
+    justify-content: center;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 1.4em;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+#yes {
+    background: linear-gradient(45deg, #ff4d6d, #ff1493);
+    color: white;
+}
+
+#yes:hover {
+    transform: scale(1.1);
+}
+
+#no {
+    background: linear-gradient(45deg, #ffe6e6, #ffb6c1);
+}
+
+.celebration {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.message {
+    font-size: 3em;
+    color: white;
+    text-shadow: 0 0 30px hotpink;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 1.4em;
+    color: white;
+    max-width: 90%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container" id="question">
+    <h1>Will you be my Valentine?<br>💖 Shrinidhee 💖</h1>
+    <div class="buttons">
+        <button id="yes">Yes 💕</button>
+        <button id="no">No 😏</button>
+    </div>
+</div>
+
+<div class="celebration" id="celebration">
+    <div class="message">Yay! 💖</div>
+    <p>You just made my heart the happiest.<br>
+       Happy Valentine’s Day, Shrinidhee 🌹</p>
+</div>
+
+<script>
+/* Floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️","💖","💕","💘"][Math.floor(Math.random()*4)];
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.animationDuration = (Math.random()*3 + 3) + "s";
+    document.getElementById("hearts").appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+/* No button runs away */
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseenter", () => {
+    noBtn.style.position = "fixed";
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+});
+
+/* Yes button */
+document.getElementById("yes").addEventListener("click", () => {
+    document.getElementById("question").style.display = "none";
+    document.getElementById("celebration").style.display = "flex";
+});
+</script>
+
+</body>
+</html>
